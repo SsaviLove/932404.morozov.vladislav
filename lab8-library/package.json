@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "name": "lab8-library",
+  "version": "1.0.0",
+  "description": "Educational library management app",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

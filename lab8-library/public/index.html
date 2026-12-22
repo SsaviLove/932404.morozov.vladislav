@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека книг</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">▤</span>
+                <div><h1>Библиотека книг</h1><p>Учёт фонда и выдачи читателям</p></div>
+            </div>
+            <button type="button" class="primary" id="add-book">+ Добавить книгу</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="summary" aria-label="Статистика библиотеки">
+            <article><span>Всего книг</span><strong id="total-count">—</strong></article>
+            <article><span>В наличии</span><strong id="available-count">—</strong></article>
+            <article><span>На руках</span><strong id="borrowed-count">—</strong></article>
+            <article><span>Резерв</span><strong id="reserved-count">—</strong></article>
+            <article class="overdue-stat"><span>Просрочено</span><strong id="overdue-count">—</strong></article>
+        </section>
+
+        <section class="catalogue" aria-labelledby="catalogue-title">
+            <div class="catalogue-title">
+                <h2 id="catalogue-title">Каталог</h2>
+                <p id="result-count" aria-live="polite"></p>
+            </div>
+            <div class="filters">
+                <div class="search-field">
+                    <label for="search">Поиск по названию или автору</label>
+                    <input type="search" id="search" placeholder="Например, фотография">
+                </div>
+                <div class="status-field">
+                    <label for="status-filter">Статус</label>
+                    <select id="status-filter">
+                        <option value="">Все статусы</option>
+                        <option value="available">В наличии</option>
+                        <option value="borrowed">На руках</option>
+                        <option value="reserved">Резерв</option>
+                    </select>
+                </div>
+                <button type="button" class="secondary" id="reset-filter">Сбросить</button>
+            </div>
+
+            <p id="notice" role="status" aria-live="polite" class="notice" hidden></p>
+            <p class="mobile-hint">Прокрутите таблицу вправо, чтобы увидеть действия.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Каталог книг — таблица с прокруткой">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Книга / автор</th>
+                            <th scope="col">ISBN</th>
+                            <th scope="col">Статус</th>
+                            <th scope="col">Читатель / срок</th>
+                            <th scope="col">Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-body"></tbody>
+                </table>
+            </div>
+            <p id="empty-state" class="empty" hidden>Книги не найдены.</p>
+            <p class="hint"><span class="overdue-dot" aria-hidden="true"></span> Розовым выделены книги с истёкшим сроком возврата.</p>
+        </section>
+    </main>
+
+    <footer>Морозов Владислав · Лабораторная работа № 8</footer>
+
+    <dialog id="book-dialog" aria-labelledby="book-dialog-title">
+        <form id="book-form">
+            <div class="dialog-heading">
+                <h2 id="book-dialog-title">Добавить книгу</h2>
+                <button type="button" class="close" data-close="book-dialog" aria-label="Закрыть">×</button>
+            </div>
+            <label for="book-title">Название</label>
+            <input id="book-title" name="title" maxlength="150" required placeholder="Название книги">
+            <label for="book-author">Автор</label>
+            <input id="book-author" name="author" maxlength="150" required placeholder="Имя автора">
+            <label for="book-isbn">ISBN</label>
+            <input id="book-isbn" name="isbn" maxlength="30" required placeholder="10 или 13 символов">
+            <p class="form-error" id="book-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button type="button" class="secondary" data-close="book-dialog">Отмена</button>
+                <button type="submit" class="primary">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="issue-dialog" aria-labelledby="issue-dialog-title">
+        <form id="issue-form">
+            <div class="dialog-heading">
+                <h2 id="issue-dialog-title">Выдать книгу</h2>
+                <button type="button" class="close" data-close="issue-dialog" aria-label="Закрыть">×</button>
+            </div>
+            <p id="issue-book-title"></p>
+            <label for="borrower">Читатель</label>
+            <select id="borrower" name="borrower_id" required></select>
+            <label for="due-date">Срок возврата</label>
+            <input type="date" id="due-date" name="due_date" required>
+            <p class="form-error" id="issue-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button type="button" class="secondary" data-close="issue-dialog">Отмена</button>
+                <button type="submit" class="primary">Выдать книгу</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
